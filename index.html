@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Treat Coffee</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --coffee-50:  #5e4a37b3;
+      --coffee-100: #f2e4d8;
+      --coffee-200: #e8d2c1;
+      --coffee-300: #d7b8a1;
+      --coffee-400: #b98a6b;
+      --coffee-600: #4f3427;
+      --coffee-800: #4a2c21;
+      --coffee-900: #2d1b12;
+
+      /* extra accents for HIGH complexity */
+      --gold: #d6b07a;
+      --rose: #d59486;
+      --ink-6: rgba(45, 27, 18, .06);
+      --ink-10: rgba(45, 27, 18, .10);
+      --glass: rgba(251, 246, 241, .72);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--coffee-900);
+      background:
+        radial-gradient(1200px 700px at 12% 12%, rgba(214,176,122,.22), transparent 60%),
+        radial-gradient(1000px 700px at 85% 18%, rgba(213,148,134,.20), transparent 55%),
+        radial-gradient(900px 600px at 70% 85%, rgba(138,90,68,.18), transparent 58%),
+        linear-gradient(180deg, var(--coffee-50), #fff);
+    }
+
+    .font-serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+
+    /* Disable animations/transitions globally */
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+
+    /* Utilities */
+    .bg-coffee-50 { background-color: var(--coffee-50) !important; }
+    .bg-coffee-100 { background-color: var(--coffee-100) !important; }
+    .bg-coffee-800 { background-color: var(--coffee-800) !important; }
+    .bg-coffee-900 { background-color: var(--coffee-900) !important; }
+
+    .text-coffee-300 { color: var(--coffee-300) !important; }
+    .text-coffee-400 { color: var(--coffee-400) !important; }
+    .text-coffee-600 { color: var(--coffee-600) !important; }
+    .text-coffee-800 { color: var(--coffee-800) !important; }
+    .text-coffee-900 { color: var(--coffee-900) !important; }
+
+    .border-coffee-100 { border-color: var(--coffee-100) !important; }
+    .border-coffee-200 { border-color: var(--coffee-200) !important; }
+
+    .btn-coffee {
+      --bs-btn-color: #fff;
+      --bs-btn-bg: var(--coffee-800);
+      --bs-btn-border-color: var(--coffee-800);
+      --bs-btn-hover-color: #fff;
+      --bs-btn-hover-bg: var(--coffee-900);
+      --bs-btn-hover-border-color: var(--coffee-900);
+      --bs-btn-focus-shadow-rgb: 74, 44, 33;
+      --bs-btn-active-bg: var(--coffee-900);
+      --bs-btn-active-border-color: var(--coffee-900);
+    }
+
+    .btn-outline-coffee {
+      --bs-btn-color: var(--coffee-800);
+      --bs-btn-border-color: var(--coffee-800);
+      --bs-btn-hover-color: var(--coffee-900);
+      --bs-btn-hover-bg: var(--coffee-100);
+      --bs-btn-hover-border-color: var(--coffee-800);
+      --bs-btn-active-color: var(--coffee-900);
+      --bs-btn-active-bg: var(--coffee-100);
+      --bs-btn-active-border-color: var(--coffee-800);
+    }
+
+    section[id] { scroll-margin-top: 96px; }
+    .collapsing, .fade { transition: none !important; }
+
+    /* NAV */
+    .navbar-glass {
+      background: rgba(251, 246, 241, 0.92);
+      border-bottom: 1px solid var(--coffee-100);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Section divider (high complexity detail) */
+    .section-divider {
+      position: relative;
+    }
+    .section-divider::before {
+      content:"";
+      position:absolute;
+      left:0; right:0; top:0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(45,27,18,.12), transparent);
+    }
+    .section-divider::after {
+      content:"";
+      position:absolute;
+      left:0; right:0; bottom:0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(45,27,18,.10), transparent);
+    }
+
+    /* HERO high */
+    .hero-shell{
+      border-radius: 2.2rem;
+      border: 1px solid var(--coffee-100);
+      overflow: hidden;
+      background:
+        radial-gradient(900px 420px at 12% 18%, rgba(214,176,122,.25), transparent 60%),
+        radial-gradient(780px 420px at 85% 24%, rgba(213,148,134,.22), transparent 58%),
+        linear-gradient(180deg, rgba(255,255,255,.88), rgba(251,246,241,.78));
+      box-shadow: 0 28px 70px rgba(45,27,18,.10);
+      position: relative;
+    }
+    .hero-shell::before{
+      content:"";
+      position:absolute; inset:0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,.45), transparent 60%);
+      pointer-events:none;
+      mix-blend-mode: soft-light;
+    }
+    .hero-shell::after{
+      content:"";
+      position:absolute;
+      inset:-140px -160px auto auto;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle at 30% 30%, rgba(214,176,122,.35), transparent 70%);
+      filter: blur(2px);
+      transform: rotate(10deg);
+      pointer-events:none;
+    }
+
+    .hero-badge {
+      background: rgba(242,228,216,.9);
+      border: 1px solid rgba(45,27,18,.10);
+      color: var(--coffee-800);
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      font-size: .75rem;
+      font-weight: 800;
+      padding: .45rem .85rem;
+      border-radius: 999px;
+      display: inline-block;
+      box-shadow: 0 10px 26px rgba(45,27,18,.08);
+    }
+
+    .hero-title{
+      text-shadow: 0 1px 0 rgba(255,255,255,.6);
+    }
+
+    .hero-chips{ display:flex; flex-wrap:wrap; gap:.55rem; }
+    .chip{
+      display:inline-flex; align-items:center; gap:.45rem;
+      padding:.42rem .72rem;
+      border-radius:999px;
+      border:1px solid rgba(45,27,18,.10);
+      background: rgba(255,255,255,.70);
+      backdrop-filter: blur(8px);
+      color: var(--coffee-800);
+      font-weight: 600;
+      font-size: .88rem;
+      box-shadow: 0 12px 26px rgba(45,27,18,.06);
+    }
+
+    .hero-img {
+      border-radius: 2rem;
+      overflow: hidden;
+      border: 1px solid rgba(45,27,18,.10);
+      box-shadow: 0 22px 56px rgba(45,27,18,.14);
+      position: relative;
+      background:#fff;
+    }
+    .hero-img::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, transparent, rgba(45,27,18,.25));
+      pointer-events:none;
+    }
+    .hero-img img{ display:block; width:100%; height:auto; }
+
+    /* Trust bar (more dense) */
+    .trust {
+      border: 1px solid rgba(45,27,18,.10);
+      background: var(--glass);
+      border-radius: 1.6rem;
+      padding: 14px;
+      box-shadow: 0 18px 50px rgba(45,27,18,.08);
+      backdrop-filter: blur(10px);
+    }
+    .trust-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 12px;
+      border-radius: 1.2rem;
+      border: 1px solid rgba(45,27,18,.08);
+      background:
+        radial-gradient(220px 120px at 15% 20%, rgba(214,176,122,.18), transparent 60%),
+        rgba(255,255,255,.76);
+      height: 100%;
+    }
+    .trust-ic {
+      width: 42px;
+      height: 42px;
+      border-radius: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(242,228,216,.9);
+      border: 1px solid rgba(45,27,18,.10);
+      color: var(--coffee-800);
+      flex: 0 0 auto;
+      box-shadow: 0 14px 30px rgba(45,27,18,.06);
+    }
+    .trust-title { font-weight: 800; font-size: .95rem; margin: 0; }
+    .trust-text { margin: 0; color: var(--coffee-600); font-size: .9rem; }
+
+    /* Mini gallery - more “editorial” */
+    .mini-photo {
+      border-radius: 1.2rem;
+      border: 1px solid rgba(45,27,18,.10);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 16px 38px rgba(45,27,18,.10);
+      position: relative;
+    }
+    .mini-photo::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.24), transparent 50%);
+      pointer-events:none;
+    }
+    .mini-photo img {
+      width: 100%;
+      height: 128px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Feature cards */
+    .feat {
+      border: 1px solid rgba(45,27,18,.10);
+      background:
+        radial-gradient(320px 160px at 15% 20%, rgba(214,176,122,.20), transparent 60%),
+        #fff;
+      border-radius: 1.5rem;
+      padding: 18px;
+      height: 100%;
+      box-shadow: 0 18px 46px rgba(45,27,18,.08);
+      position: relative;
+      overflow:hidden;
+    }
+    .feat::after{
+      content:"";
+      position:absolute;
+      inset:auto -70px -70px auto;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle at 30% 30%, rgba(213,148,134,.20), transparent 65%);
+      transform: rotate(14deg);
+      pointer-events:none;
+    }
+    .feat .ic {
+      width: 46px; height: 46px;
+      border-radius: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(242,228,216,.9);
+      border: 1px solid rgba(45,27,18,.10);
+      color: var(--coffee-800);
+      margin-bottom: 10px;
+      box-shadow: 0 14px 30px rgba(45,27,18,.06);
+    }
+
+    /* Menu cards more "premium" */
+    .menu-card{
+      border: 1px solid rgba(45,27,18,.10) !important;
+      box-shadow: 0 18px 52px rgba(45,27,18,.10);
+      border-radius: 1.6rem !important;
+    }
+    .menu-card .card-img-top{
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .menu-badge{
+      position:absolute;
+      top:14px; left:14px;
+      padding:.38rem .72rem;
+      border-radius:999px;
+      font-size:.8rem;
+      font-weight:800;
+      letter-spacing:.02em;
+      background: rgba(45,27,18,.88);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.28);
+      box-shadow: 0 14px 30px rgba(45,27,18,.12);
+    }
+    .menu-badge.alt{
+      background: rgba(138,90,68,.92);
+    }
+    .menu-tags{
+      display:flex; gap:.45rem; flex-wrap:wrap;
+      margin-top: .65rem;
+    }
+    .tag{
+      font-size:.78rem;
+      padding:.24rem .55rem;
+      border-radius:999px;
+      border: 1px solid rgba(45,27,18,.10);
+      background: rgba(242,228,216,.75);
+      color: var(--coffee-800);
+      font-weight: 600;
+    }
+
+    /* Big gallery mosaic (high complexity) */
+    .gallery-card{
+      border: 1px solid rgba(45,27,18,.10);
+      border-radius: 1.8rem;
+      overflow:hidden;
+      background:#fff;
+      box-shadow: 0 22px 60px rgba(45,27,18,.10);
+    }
+    .gallery-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .9fr .9fr;
+      grid-auto-rows: 180px;
+      gap: 10px;
+    }
+    @media (max-width: 992px){
+      .gallery-grid{ grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+    }
+    @media (max-width: 576px){
+      .gallery-grid{ grid-template-columns: 1fr; grid-auto-rows: 180px; }
+    }
+    .gitem{
+      border-radius: 1.2rem;
+      overflow:hidden;
+      position:relative;
+      border: 1px solid rgba(45,27,18,.10);
+    }
+    .gitem img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .gitem::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, transparent, rgba(45,27,18,.22));
+      pointer-events:none;
+    }
+    .glabel{
+      position:absolute;
+      left:12px; bottom:12px;
+      padding:.35rem .6rem;
+      border-radius:999px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(45,27,18,.10);
+      color: var(--coffee-800);
+      font-weight: 700;
+      font-size:.82rem;
+      backdrop-filter: blur(8px);
+    }
+
+    /* FAQ styling */
+    .accordion-item{
+      border: 1px solid rgba(45,27,18,.10) !important;
+      border-radius: 1.2rem !important;
+      overflow:hidden;
+      box-shadow: 0 18px 46px rgba(45,27,18,.08);
+    }
+    .accordion-button{
+      font-weight: 700;
+      color: var(--coffee-900);
+      background:
+        radial-gradient(360px 160px at 12% 20%, rgba(214,176,122,.18), transparent 60%),
+        #fff;
+    }
+    .accordion-button:focus{ box-shadow:none; }
+    .accordion-body{ color: var(--coffee-600); background:#fff; }
+
+    /* Map */
+    .map {
+      border-radius: 1.8rem;
+      overflow: hidden;
+      border: 1px solid rgba(45,27,18,.10);
+      background: #fff;
+      box-shadow: 0 22px 64px rgba(45,27,18,.10);
+    }
+    .map iframe { width: 100%; height: 380px; border: 0; display:block; }
+
+    /* Sticky CTA (high complexity, but simple) */
+    .sticky-cta{
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 18px;
+      width: min(980px, calc(100% - 24px));
+      z-index: 1050;
+      border-radius: 1.4rem;
+      border: 1px solid rgba(45,27,18,.12);
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 26px 70px rgba(45,27,18,.14);
+      padding: 10px 12px;
+    }
+    .sticky-cta small{ color: var(--coffee-600); }
+    @media (max-width: 576px){
+      .sticky-cta .hide-xs{ display:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-glass">
+    <div class="container py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-coffee-900" href="#hero">
+        <span class="d-inline-flex align-items-center justify-content-center bg-coffee-800 text-white rounded-3" style="width:40px;height:40px;">
+          <i class="bi bi-cup-hot-fill"></i>
+        </span>
+        <span class="font-serif fs-4">Daily Treat</span>
+      </a>
+
+      <button class="navbar-toggler border-coffee-200" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link text-coffee-800 fw-medium" href="#about">О нас</a></li>
+          <li class="nav-item"><a class="nav-link text-coffee-800 fw-medium" href="#menu">Меню</a></li>
+          <li class="nav-item"><a class="nav-link text-coffee-800 fw-medium" href="#gallery">Фото</a></li>
+          <li class="nav-item"><a class="nav-link text-coffee-800 fw-medium" href="#testimonials">Отзывы</a></li>
+          <li class="nav-item"><a class="nav-link text-coffee-800 fw-medium" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link text-coffee-800 fw-medium" href="#location">Контакты</a></li>
+          <li class="nav-item mt-2 mt-lg-0 ms-lg-2">
+            <a class="btn btn-coffee rounded-4 px-4" href="#reservation">Забронировать</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="py-5" style="padding-top: 7.5rem !important;">
+    <div class="container">
+      <div class="hero-shell p-4 p-lg-5">
+        <div class="row align-items-center g-5">
+          <div class="col-12 col-lg-6 text-center text-lg-start">
+            <span class="hero-badge mb-3">Daily Treat Coffee</span>
+
+            <h1 class="display-4 fw-bold font-serif text-coffee-900 lh-sm mb-3 hero-title">
+              Ваш ежедневный<br>
+              <span class="fst-italic text-coffee-600">ритуал</span>
+            </h1>
+
+            <p class="fs-5 text-coffee-600 fw-light mb-3">
+              Уютная кофейня в центре Таллина: свежая обжарка, десерты и место для работы или встреч.
+            </p>
+
+            <div class="hero-chips mb-4 justify-content-center justify-content-lg-start">
+              <span class="chip"><i class="bi bi-wifi"></i>Wi-Fi</span>
+              <span class="chip"><i class="bi bi-bag"></i>To-go</span>
+              <span class="chip"><i class="bi bi-credit-card"></i>Apple/Google Pay</span>
+              <span class="chip"><i class="bi bi-geo-alt"></i>Viru 12</span>
+              <span class="chip"><i class="bi bi-star-fill"></i>4.7 (200+)</span>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start mb-4">
+              <a class="btn btn-coffee btn-lg rounded-4 px-4" href="#reservation"><i class="bi bi-calendar2-check me-2"></i>Забронировать столик</a>
+              <a class="btn btn-outline-coffee btn-lg rounded-4 px-4" href="#menu"><i class="bi bi-journal-text me-2"></i>Смотреть меню</a>
+            </div>
+
+            <!-- Trust bar -->
+            <div class="trust">
+              <div class="row g-2">
+                <div class="col-12 col-md-6">
+                  <div class="trust-item">
+                    <div class="trust-ic"><i class="bi bi-star-fill"></i></div>
+                    <div>
+                      <p class="trust-title">Рейтинг</p>
+                      <p class="trust-text">4.7 / 5 (200+ отзывов)</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="trust-item">
+                    <div class="trust-ic"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div>
+                      <p class="trust-title">Адрес</p>
+                      <p class="trust-text">Viru 12, Tallinn</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="trust-item">
+                    <div class="trust-ic"><i class="bi bi-clock-fill"></i></div>
+                    <div>
+                      <p class="trust-title">Часы</p>
+                      <p class="trust-text">Пн–Пт 07:00–22:00 · Сб–Вс 09:00–23:00</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="trust-item">
+                    <div class="trust-ic"><i class="bi bi-credit-card-fill"></i></div>
+                    <div>
+                      <p class="trust-title">Оплата</p>
+                      <p class="trust-text">Карта · Apple Pay · Google Pay</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="hero-img">
+              <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                   class="img-fluid w-100"
+                   alt="Интерьер кофейни"
+                   style="aspect-ratio: 1 / 1; object-fit: cover;">
+            </div>
+
+            <!-- Mini gallery strip -->
+            <div class="row g-2 mt-3">
+              <div class="col-4">
+                <div class="mini-photo"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80" alt="Кофе"></div>
+              </div>
+              <div class="col-4">
+                <div class="mini-photo"><img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff?auto=format&fit=crop&w=900&q=80" alt="Бариста"></div>
+              </div>
+              <div class="col-4">
+                <div class="mini-photo"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80" alt="Десерт"></div>
+              </div>
+            </div>
+
+            <!-- Extra row for more density -->
+            <div class="row g-2 mt-2">
+              <div class="col-6">
+                <div class="mini-photo"><img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?auto=format&fit=crop&w=900&q=80" alt="Выпечка"></div>
+              </div>
+              <div class="col-6">
+                <div class="mini-photo"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=900&q=80" alt="Столики"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-5 bg-white section-divider">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-lg-6 order-2 order-lg-1">
+          <img src="https://borisstudio.com/wp-content/webp-express/webp-images/uploads/2023/07/Dizayn-kafe-v-stile-minimalizm-11-819x1024.jpg.webp"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="Интерьер"
+               style="aspect-ratio: 4 / 3; object-fit: cover;">
+        </div>
+        <div class="col-12 col-lg-6 order-1 order-lg-2">
+          <h2 class="h1 font-serif fw-bold text-coffee-900 mb-3">Просто и со вкусом</h2>
+          <p class="text-coffee-600 fs-5 fw-light mb-3">
+            Daily Treat — это место, где время замедляется. Мы не гонимся за сложными трендами:
+            мы просто варим отличный кофе и печём свежие круассаны каждое утро.
+          </p>
+          <p class="text-coffee-600 fs-5 fw-light mb-4">
+            Здесь вы найдёте спокойствие, быстрый Wi-Fi для работы и дружелюбных бариста.
+            Ничего лишнего — только вкус и уют.
+          </p>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="feat">
+                <div class="ic"><i class="bi bi-cup-hot"></i></div>
+                <div class="fw-semibold mb-1">Свежая обжарка</div>
+                <div class="text-coffee-600 small">Стабильный вкус и качество напитков каждый день.</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="feat">
+                <div class="ic"><i class="bi bi-wifi"></i></div>
+                <div class="fw-semibold mb-1">Удобно для работы</div>
+                <div class="text-coffee-600 small">Wi-Fi и спокойная атмосфера для встреч и задач.</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="feat">
+                <div class="ic"><i class="bi bi-bag"></i></div>
+                <div class="fw-semibold mb-1">To-go</div>
+                <div class="text-coffee-600 small">Быстрое обслуживание и кофе с собой.</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="feat">
+                <div class="ic"><i class="bi bi-heart"></i></div>
+                <div class="fw-semibold mb-1">Тёплый сервис</div>
+                <div class="text-coffee-600 small">Внимание к деталям и дружелюбный персонал.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 p-4 rounded-4" style="background: var(--coffee-50); border:1px solid rgba(45,27,18,.10); box-shadow: 0 18px 46px rgba(45,27,18,.08);">
+            <div class="row g-3 text-center text-md-start">
+              <div class="col-6 col-md-3">
+                <div class="fw-bold font-serif h3 mb-0">7</div>
+                <div class="small text-coffee-600">лет опыта</div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="fw-bold font-serif h3 mb-0">20+</div>
+                <div class="small text-coffee-600">видов кофе</div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="fw-bold font-serif h3 mb-0">12</div>
+                <div class="small text-coffee-600">десертов</div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="fw-bold font-serif h3 mb-0">200+</div>
+                <div class="small text-coffee-600">отзывов</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="py-5 section-divider">
+    <div class="container py-3">
+      <div class="text-center mb-4">
+        <h2 class="h1 font-serif fw-bold text-coffee-900 mb-2">Меню</h2>
+        <p class="text-coffee-600 fw-light mb-0">Популярные позиции — чтобы быстро выбрать и оформить бронь</p>
+      </div>
+
+      <div class="row g-4">
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card menu-card h-100 overflow-hidden position-relative">
+            <span class="menu-badge">Хит</span>
+            <img src="https://thecity.m24.ru/b/d/SYketSivcY07IvPObLLBFlFNHBpuaXnwmJxNbycGshjv55OD3HWFWh2pL8EsPwl5DpSHzm95vRzNbdeHauL5EWcJ5w9e=pVBIMOJsx-VAbR_9DBSsWg.jpg"
+                 class="card-img-top" alt="Миндальный круассан"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif text-coffee-900">Миндальный круассан</h3>
+                <span class="fw-semibold text-coffee-800 text-nowrap">3 €</span>
+              </div>
+              <p class="mb-0 text-coffee-600 small">Хрустящая выпечка с миндальным кремом.</p>
+              <div class="menu-tags">
+                <span class="tag">выпечка</span><span class="tag">утро</span><span class="tag">классика</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card menu-card h-100 overflow-hidden position-relative">
+            <span class="menu-badge alt">Популярное</span>
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=80"
+                 class="card-img-top" alt="Флэт уайт"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif text-coffee-900">Флэт уайт</h3>
+                <span class="fw-semibold text-coffee-800 text-nowrap">2 €</span>
+              </div>
+              <p class="mb-0 text-coffee-600 small">Насыщенный вкус: двойной эспрессо и молоко.</p>
+              <div class="menu-tags">
+                <span class="tag">кофе</span><span class="tag">молоко</span><span class="tag">энергия</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card menu-card h-100 overflow-hidden position-relative">
+            <span class="menu-badge">Десерт</span>
+            <img src="https://avatars.mds.yandex.net/get-vertis-journal/4212087/226c9bc4-c3e7-4831-9ff0-5f67e4109ad7.jpeg/1600x1600"
+                 class="card-img-top" alt="Чизкейк Нью-Йорк"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif text-coffee-900">Чизкейк Нью-Йорк</h3>
+                <span class="fw-semibold text-coffee-800 text-nowrap">4 €</span>
+              </div>
+              <p class="mb-0 text-coffee-600 small">Классический сливочный десерт.</p>
+              <div class="menu-tags">
+                <span class="tag">сливочный</span><span class="tag">классика</span><span class="tag">sweet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card menu-card h-100 overflow-hidden position-relative">
+            <span class="menu-badge alt">Комбо</span>
+            <img src="https://img.freepik.com/free-photo/high-angle-sandwich-with-coffee_23-2148679088.jpg?semt=ais_hybrid&w=740&q=80"
+                 class="card-img-top" alt="Кофе и сэндвич"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif text-coffee-900">Кофе + сэндвич</h3>
+                <span class="fw-semibold text-coffee-800 text-nowrap">5 €</span>
+              </div>
+              <p class="mb-0 text-coffee-600 small">Ваш кофе и тёплый сэндвич на выбор.</p>
+              <div class="menu-tags">
+                <span class="tag">сытно</span><span class="tag">быстро</span><span class="tag">to-go</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card menu-card h-100 overflow-hidden position-relative">
+            <span class="menu-badge">Завтрак</span>
+            <img src="https://media.istockphoto.com/id/955015554/ru/%D1%84%D0%BE%D1%82%D0%BE/%D1%80%D0%B6%D0%B0%D0%B2%D1%8B%D0%B9-%D0%B7%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8B%D0%B9-%D0%B7%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA-%D0%BE%D0%B2%D1%81%D1%8F%D0%BD%D0%BA%D0%B0-%D1%81-%D0%B1%D0%B0%D0%BD%D0%B0%D0%BD%D0%BE%D0%BC-%D0%B8-%D1%87%D0%B0%D1%88%D0%BA%D0%B0-%D0%BA%D0%BE%D1%84%D0%B5-%D1%81-%D0%BC%D0%BE%D0%BB%D0%BE%D0%BA%D0%BE%D0%BC-%D0%BD%D0%B0-%D0%BB%D0%B5%D0%B3%D0%BA%D0%BE%D0%BC-%D1%84%D0%BE%D0%BD%D0%B5.jpg?s=170667a&w=0&k=20&c=k2kUQvchld141BwiuwDIdYVIwqnm0r8vGXQicopcNOk="
+                 class="card-img-top" alt="Кофе и овсянка"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif text-coffee-900">Кофе + овсянка</h3>
+                <span class="fw-semibold text-coffee-800 text-nowrap">4 €</span>
+              </div>
+              <p class="mb-0 text-coffee-600 small">Овсянка с фруктами/ягодами и свежий кофе.</p>
+              <div class="menu-tags">
+                <span class="tag">сытно</span><span class="tag">утро</span><span class="tag">лайт</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card menu-card h-100 overflow-hidden position-relative">
+            <span class="menu-badge alt">Лучший выбор</span>
+            <img src="https://edagda.ru/sites/default/files/inline-images/30e5c0fd-8de5-467c-92ba-baefa6b27b4e.jpg"
+                 class="card-img-top" alt="Большой завтрак"
+                 style="aspect-ratio: 4 / 3; object-fit: cover;">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between align-items-baseline gap-3 mb-2">
+                <h3 class="h5 mb-0 fw-bold font-serif text-coffee-900">Комбо “Большой завтрак”</h3>
+                <span class="fw-semibold text-coffee-800 text-nowrap">7 €</span>
+              </div>
+              <p class="mb-0 text-coffee-600 small">Кофе + основное блюдо + мини-десерт.</p>
+              <div class="menu-tags">
+                <span class="tag">комбо</span><span class="tag">выгодно</span><span class="tag">топ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-4">
+        <a class="btn btn-coffee rounded-4 px-5 py-3" href="#reservation"><i class="bi bi-arrow-right-circle me-2"></i>Перейти к бронированию</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="py-5 bg-white section-divider">
+    <div class="container py-3">
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-lg-5">
+          <h2 class="h1 font-serif fw-bold text-coffee-900 mb-2">Атмосфера</h2>
+          <p class="text-coffee-600 fw-light mb-4">
+            Много визуала = больше доверия: видно, что это реальное место и понятно, чего ожидать.
+          </p>
+
+          <div class="p-4 rounded-4" style="background: var(--coffee-50); border:1px solid rgba(45,27,18,.10); box-shadow: 0 18px 46px rgba(45,27,18,.08);">
+            <div class="d-flex gap-3 align-items-start mb-3">
+              <div class="trust-ic"><i class="bi bi-camera"></i></div>
+              <div>
+                <div class="fw-semibold">Фото-контент</div>
+                <div class="text-coffee-600 small">Повышает доверие и снижает неопределённость перед визитом.</div>
+              </div>
+            </div>
+            <div class="d-flex gap-3 align-items-start">
+              <div class="trust-ic"><i class="bi bi-stars"></i></div>
+              <div>
+                <div class="fw-semibold">Визуальная выразительность</div>
+                <div class="text-coffee-600 small">Создаёт эмоциональный образ бренда и усиливает вовлечённость.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <div class="gallery-card p-3">
+            <div class="gallery-grid">
+              <div class="gitem" style="grid-row: span 2;">
+                <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=80" alt="Зал">
+                <span class="glabel">зал</span>
+              </div>
+              <div class="gitem">
+                <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1200&q=80" alt="Кофе">
+                <span class="glabel">кофе</span>
+              </div>
+              <div class="gitem">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80" alt="Латте">
+                <span class="glabel">латте-арт</span>
+              </div>
+              <div class="gitem">
+                <img src="https://i.pinimg.com/1200x/5e/0d/f4/5e0df4e39487cc92c733f5d70da21b0c.jpg" alt="Выпечка">
+                <span class="glabel">выпечка</span>
+              </div>
+              <div class="gitem">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1200&q=80" alt="Столик">
+                <span class="glabel">места</span>
+              </div>
+            </div>
+          </div>
+          <p class="small text-coffee-600 mt-2 mb-0">
+            Галерея добавляет плотность визуальных объектов и усиливает “лендинговое” восприятие страницы.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="py-5 section-divider">
+    <div class="container py-3">
+      <h2 class="h1 font-serif fw-bold text-coffee-900 text-center mb-4">Что говорят гости</h2>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="h-100 p-4 rounded-4 border border-coffee-100 bg-white" style="box-shadow: 0 18px 52px rgba(45,27,18,.10);">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <img src="https://i.pravatar.cc/80?img=12" alt="Анна" class="rounded-circle" width="48" height="48" style="border:1px solid rgba(45,27,18,.10);">
+              <div>
+                <div class="fw-bold">Анна</div>
+                <div class="small text-coffee-600"><i class="bi bi-star-fill"></i> 5.0</div>
+              </div>
+            </div>
+            <p class="text-coffee-600 fst-italic mb-0 fs-6 fw-light">"Лучший кофе в районе. Очень уютно и красиво."</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="h-100 p-4 rounded-4 border border-coffee-100 bg-white" style="box-shadow: 0 18px 52px rgba(45,27,18,.10);">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <img src="https://i.pravatar.cc/80?img=5" alt="Михаил" class="rounded-circle" width="48" height="48" style="border:1px solid rgba(45,27,18,.10);">
+              <div>
+                <div class="fw-bold">Михаил</div>
+                <div class="small text-coffee-600"><i class="bi bi-star-fill"></i> 4.8</div>
+              </div>
+            </div>
+            <p class="text-coffee-600 fst-italic mb-0 fs-6 fw-light">"Идеальное место для утренних встреч и работы."</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="h-100 p-4 rounded-4 border border-coffee-100 bg-white" style="box-shadow: 0 18px 52px rgba(45,27,18,.10);">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <img src="https://i.pravatar.cc/80?img=33" alt="Елена" class="rounded-circle" width="48" height="48" style="border:1px solid rgba(45,27,18,.10);">
+              <div>
+                <div class="fw-bold">Елена</div>
+                <div class="small text-coffee-600"><i class="bi bi-star-fill"></i> 4.9</div>
+              </div>
+            </div>
+            <p class="text-coffee-600 fst-italic mb-0 fs-6 fw-light">"Круассаны тают во рту — и подача очень приятная."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-5 bg-white section-divider">
+    <div class="container py-3" style="max-width: 980px;">
+      <div class="text-center mb-4">
+        <h2 class="h1 font-serif fw-bold text-coffee-900 mb-2">FAQ</h2>
+        <p class="text-coffee-600 fw-light mb-0">Ответы перед бронированием</p>
+      </div>
+
+      <div class="accordion d-grid gap-3" id="faqAcc">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+              Нужно ли подтверждение брони?
+            </button>
+          </h2>
+          <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc">
+            <div class="accordion-body">
+              Да, мы подтверждаем бронь по телефону в ближайшее время.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+              Можно ли прийти без брони?
+            </button>
+          </h2>
+          <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body">
+              Можно, но в часы пик лучше оставить заявку заранее — так комфортнее.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+              Есть ли розетки и места для ноутбука?
+            </button>
+          </h2>
+          <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+            <div class="accordion-body">
+              Да, в зале есть места для работы, Wi-Fi и спокойная атмосфера.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION / MAP -->
+  <section id="location" class="py-5 section-divider">
+    <div class="container py-3">
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-lg-5">
+          <h2 class="h1 font-serif fw-bold text-coffee-900 mb-2">Где мы</h2>
+          <p class="text-coffee-600 fw-light mb-4">
+            Мы в центре города — удобно зайти по дороге на учёбу, работу или прогулку.
+          </p>
+
+          <div class="p-4 rounded-4 bg-white" style="border:1px solid rgba(45,27,18,.10); box-shadow: 0 18px 52px rgba(45,27,18,.10);">
+            <div class="d-flex gap-3 mb-3">
+              <div class="trust-ic"><i class="bi bi-geo-alt"></i></div>
+              <div>
+                <div class="fw-semibold">Адрес</div>
+                <div class="text-coffee-600">Viru 12, Tallinn</div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 mb-3">
+              <div class="trust-ic"><i class="bi bi-telephone"></i></div>
+              <div>
+                <div class="fw-semibold">Телефон</div>
+                <div class="text-coffee-600">+372 5555 5555</div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3">
+              <div class="trust-ic"><i class="bi bi-clock"></i></div>
+              <div>
+                <div class="fw-semibold">Часы</div>
+                <div class="text-coffee-600">Пн–Пт 07:00–22:00 · Сб–Вс 09:00–23:00</div>
+              </div>
+            </div>
+
+            <hr style="border-color: rgba(45,27,18,.10);">
+
+            <div class="d-grid gap-2">
+              <a class="btn btn-coffee rounded-4 py-3" href="#reservation"><i class="bi bi-calendar2-check me-2"></i>Забронировать</a>
+              <a class="btn btn-outline-coffee rounded-4 py-3" href="#menu"><i class="bi bi-journal-text me-2"></i>Меню</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <div class="map">
+            <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Viru%2012%20Tallinn&output=embed"></iframe>
+          </div>
+          <p class="small text-coffee-600 mt-2 mb-0">
+            Карта + контакты = сильный сигнал доверия: видно реальное местоположение.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section id="reservation" class="py-5 bg-white section-divider">
+    <div class="container py-4" style="max-width: 760px;">
+      <div class="text-center mb-4">
+        <h2 class="h1 font-serif fw-bold text-coffee-900 mb-2">Забронировать столик</h2>
+        <p class="text-coffee-600 fw-light mb-0">Оставьте заявку, и мы зарезервируем для вас уютное место.</p>
+      </div>
+
+      <div id="reservationSuccess" class="d-none border border-coffee-100 bg-coffee-50 rounded-4 p-4 text-center" style="box-shadow: 0 18px 52px rgba(45,27,18,.10);">
+        <h3 class="h2 font-serif fw-bold text-coffee-900 mb-2">Готово!</h3>
+        <p class="mb-0 text-coffee-600">Ваш столик забронирован. Ждём вас в гости.</p>
+      </div>
+
+      <form id="reservationForm" class="mt-4 p-4 rounded-4 bg-white" style="border:1px solid rgba(45,27,18,.10); box-shadow: 0 22px 64px rgba(45,27,18,.10);">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label small text-uppercase text-coffee-600 fw-semibold" for="name">Ваше имя</label>
+            <input id="name" name="name" type="text" class="form-control form-control-lg rounded-4" placeholder="Иван" required>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label small text-uppercase text-coffee-600 fw-semibold" for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" class="form-control form-control-lg rounded-4" placeholder="+372 5555 5555" required>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label small text-uppercase text-coffee-600 fw-semibold" for="datetime">Дата и время</label>
+            <input id="datetime" name="datetime" type="datetime-local" class="form-control form-control-lg rounded-4" required>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label small text-uppercase text-coffee-600 fw-semibold" for="guests">Гости</label>
+            <select id="guests" name="guests" class="form-select form-select-lg rounded-4" required>
+              <option value="1">1 гость</option>
+              <option value="2">2 гостя</option>
+              <option value="3">3 гостя</option>
+              <option value="4+">4+ гостей</option>
+            </select>
+          </div>
+          <div class="col-12 pt-2">
+            <button type="submit" class="btn btn-coffee btn-lg w-100 rounded-4 py-3">
+              Подтвердить бронирование
+            </button>
+          </div>
+          <div class="col-12">
+            <div class="small text-coffee-600">
+              Нажимая “Подтвердить”, вы соглашаетесь на обработку контактных данных для подтверждения брони.
+            </div>
+          </div>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-coffee-900 text-white pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-md-4">
+          <h3 class="h2 font-serif fw-bold mb-3">Daily Treat</h3>
+          <p class="text-coffee-300 mb-3">
+            Ваш ежедневный ритуал вкуса и уюта. Мы создаём моменты, которые хочется повторить.
+          </p>
+          <div class="d-flex gap-3">
+            <a class="text-coffee-300 text-decoration-none" href="#" aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
+            <a class="text-coffee-300 text-decoration-none" href="#" aria-label="Facebook"><i class="bi bi-facebook fs-5"></i></a>
+            <a class="text-coffee-300 text-decoration-none" href="#" aria-label="Twitter"><i class="bi bi-twitter-x fs-5"></i></a>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h4 class="h6 fw-bold text-uppercase mb-3" style="letter-spacing:.08em;">Контакты</h4>
+          <div class="d-flex gap-3 mb-2">
+            <i class="bi bi-geo-alt mt-1"></i>
+            <div class="text-coffee-300">Viru 12<br>Tallinn</div>
+          </div>
+          <div class="d-flex gap-3 mb-2">
+            <i class="bi bi-telephone"></i>
+            <div class="text-coffee-300">+372 5555 5555</div>
+          </div>
+          <div class="d-flex gap-3">
+            <i class="bi bi-envelope"></i>
+            <div class="text-coffee-300">hello@dailytreat.com</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h4 class="h6 fw-bold text-uppercase mb-3" style="letter-spacing:.08em;">Часы работы</h4>
+          <div class="border-top border-white border-opacity-10"></div>
+          <div class="d-flex justify-content-between py-2 border-bottom border-white border-opacity-10 text-coffee-300">
+            <span>Пн - Пт</span><span>07:00 - 22:00</span>
+          </div>
+          <div class="d-flex justify-content-between py-2 border-bottom border-white border-opacity-10 text-coffee-300">
+            <span>Сб - Вс</span><span>09:00 - 23:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-top border-white border-opacity-10 pt-3 text-center text-coffee-400 small">
+        &copy; <span id="year"></span> Daily Treat. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky CTA -->
+  <div class="sticky-cta">
+    <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+      <div class="d-flex align-items-center gap-2">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-coffee-800 text-white" style="width:38px;height:38px;">
+          <i class="bi bi-cup-hot-fill"></i>
+        </span>
+        <div>
+          <div class="fw-bold">Daily Treat Coffee</div>
+          <small class="hide-xs">Viru 12 · 4.7/5 · Wi-Fi · To-go</small>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-coffee rounded-4 px-3" href="#menu"><i class="bi bi-journal-text me-1"></i>Меню</a>
+        <a class="btn btn-coffee rounded-4 px-3" href="#reservation"><i class="bi bi-calendar2-check me-1"></i>Бронь</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function () {
+      const form = document.getElementById('reservationForm');
+      const success = document.getElementById('reservationSuccess');
+      if (!form || !success) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        success.classList.remove('d-none');
+        form.classList.add('d-none');
+
+        window.setTimeout(function () {
+          success.classList.add('d-none');
+          form.classList.remove('d-none');
+          form.reset();
+        }, 5000);
+      });
+    })();
+
+    (function () {
+      const nav = document.getElementById('navMain');
+      if (!nav) return;
+
+      nav.querySelectorAll('a.nav-link, a.btn').forEach(function (a) {
+        a.addEventListener('click', function () {
+          const isShown = nav.classList.contains('show');
+          if (isShown) {
+            const bsCollapse = bootstrap.Collapse.getOrCreateInstance(nav);
+            bsCollapse.hide();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
